@@ -12,6 +12,12 @@ ing_30.glb (Ingolstadt K30), bav_80.glb (Bavaria S80), ing_70.glb (Ingolstadt V7
   Değişiklik: gövde hatları, ızgara, farlar, stoplar, tampon, egzoz ve kokpit yeniden biçimlendirildi, plaka yazıları kaldırıldı,
   üçgen sayısı azaltıldı. Tasarımlar özgündür; hiçbir gerçek marka adı, logo ya da amblem yoktur.
 
+kulhan.glb (Külhan V8), zipkin.glb (Zıpkın GT), cakir.glb (Çakır 18), lodos.glb (Lodos V6)
+  Kaynak: "Muscle Coupe", "Mid-Engine Supercar", "GT Race Car" ve "Sport Sedan", vinish.dev (https://vinish.dev/free-3d-models/)
+  Lisans: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Ticari kullanım serbest, isim belirtmek şart.
+  Değişiklik: üçgen sayısı azaltıldı, dokular düz renge indirildi, plaka yazıları kaldırıldı, kokpit ekranları eklendi, renkler ve
+  oturuş değişti. Çakır 18'e Mid-Engine Supercar'ın iç mekânı, takla kafesi ve yeni farlar eklendi.
+
 vip_hyper.glb
   Kaynak: "Car Concept", Eric Chadwick / Darmstadt Graphics Group GmbH, Khronos glTF Sample Assets
   (https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept)
