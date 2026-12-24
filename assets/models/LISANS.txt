@@ -6,6 +6,12 @@ vip_gtr.glb
   Değişiklik: üçgen sayısı azaltıldı, dokular düz renge indirildi, plaka yazıları kaldırıldı, jant ve döşeme rengi değişti,
   yarış arabasının kanadı ve splitterı Grand Tourer'a eklendi.
 
+ing_30.glb (Ingolstadt K30), bav_80.glb (Bavaria S80), ing_70.glb (Ingolstadt V70)
+  Kaynak: "Hot Hatchback", "Sport Sedan", "Electric Fastback", "Grand Tourer" ve "GT Race Car", vinish.dev (https://vinish.dev/free-3d-models/)
+  Lisans: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Ticari kullanım serbest, isim belirtmek şart.
+  Değişiklik: gövde hatları, ızgara, farlar, stoplar, tampon, egzoz ve kokpit yeniden biçimlendirildi, plaka yazıları kaldırıldı,
+  üçgen sayısı azaltıldı. Tasarımlar özgündür; hiçbir gerçek marka adı, logo ya da amblem yoktur.
+
 vip_hyper.glb
   Kaynak: "Car Concept", Eric Chadwick / Darmstadt Graphics Group GmbH, Khronos glTF Sample Assets
   (https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept)
