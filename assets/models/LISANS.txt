@@ -1,0 +1,16 @@
+AYAZ - 3D model lisansları
+
+vip_gtr.glb
+  Kaynak: "Grand Tourer" ve "GT Race Car", vinish.dev (https://vinish.dev/free-3d-models/)
+  Lisans: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Ticari kullanım serbest, isim belirtmek şart.
+  Değişiklik: üçgen sayısı azaltıldı, dokular düz renge indirildi, plaka yazıları kaldırıldı, jant ve döşeme rengi değişti,
+  yarış arabasının kanadı ve splitterı Grand Tourer'a eklendi.
+
+vip_hyper.glb
+  Kaynak: "Car Concept", Eric Chadwick / Darmstadt Graphics Group GmbH, Khronos glTF Sample Assets
+  (https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept)
+  Temel model: "Free Concept Car 004", Unity Fan (CC0)
+  Lisans: CC BY 4.0. Logolar lisansın dışında olduğu için plaka, amblem ve lastik yazılarının hepsi çıkarıldı.
+  Değişiklik: üçgen sayısı azaltıldı, dokular düz renge indirildi, renkler değişti.
+
+assets/draco: Google Draco çözücüsü, Apache 2.0
