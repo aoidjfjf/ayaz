@@ -24,6 +24,12 @@ yunus.glb, orkinos.glb, pasa.glb, kabadayi.glb, duman.glb, kutup.glb, kestane.gl
   Lisans: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Ticari kullanım serbest, isim belirtmek şart.
   Değişiklik: üçgen sayısı azaltıldı, dokular düz renge indirildi, plaka yazıları kaldırıldı, göstergeler, renkler ve oturuş değişti.
 
+turna.glb, yayla.glb, cinar.glb, karanfil.glb, saray.glb, kor.glb
+  Kaynak (aynı sırayla): "White Folded Coupe", "Rally Car", "Green Modern Classic", "Scarlet Long Nose", "Champagne Grand Coupe", "Orange Track Special",
+  vinish.dev (https://vinish.dev/free-3d-models/)
+  Lisans: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Ticari kullanım serbest, isim belirtmek şart.
+  Değişiklik: üçgen sayısı azaltıldı, dokular düz renge indirildi, plaka yazıları kaldırıldı, göstergeler, renkler ve oturuş değişti.
+
 vip_hyper.glb
   Kaynak: "Car Concept", Eric Chadwick / Darmstadt Graphics Group GmbH, Khronos glTF Sample Assets
   (https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept)
