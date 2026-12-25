@@ -18,6 +18,12 @@ kulhan.glb (Külhan V8), zipkin.glb (Zıpkın GT), cakir.glb (Çakır 18), lodos
   Değişiklik: üçgen sayısı azaltıldı, dokular düz renge indirildi, plaka yazıları kaldırıldı, kokpit ekranları eklendi, renkler ve
   oturuş değişti. Çakır 18'e Mid-Engine Supercar'ın iç mekânı, takla kafesi ve yeni farlar eklendi.
 
+yunus.glb, orkinos.glb, pasa.glb, kabadayi.glb, duman.glb, kutup.glb, kestane.glb, ari.glb, kuyruk.glb
+  Kaynak (aynı sırayla): "Teal Street Tuner", "Steel Blue Fastback", "Purple Hot Rod Coupe", "Tangerine Street Brawler", "Matt Black Drag Coupe",
+  "Slate Shark Supercar", "Forest Shooting Brake", "Sharp Yellow Wedge", "Silver Long Tail", vinish.dev (https://vinish.dev/free-3d-models/)
+  Lisans: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Ticari kullanım serbest, isim belirtmek şart.
+  Değişiklik: üçgen sayısı azaltıldı, dokular düz renge indirildi, plaka yazıları kaldırıldı, göstergeler, renkler ve oturuş değişti.
+
 vip_hyper.glb
   Kaynak: "Car Concept", Eric Chadwick / Darmstadt Graphics Group GmbH, Khronos glTF Sample Assets
   (https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept)
