@@ -30,6 +30,12 @@ turna.glb, yayla.glb, cinar.glb, karanfil.glb, saray.glb, kor.glb
   Lisans: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Ticari kullanım serbest, isim belirtmek şart.
   Değişiklik: üçgen sayısı azaltıldı, dokular düz renge indirildi, plaka yazıları kaldırıldı, göstergeler, renkler ve oturuş değişti.
 
+g_rossa.glb, g_simsek.glb, g_nova.glb, g_vortex.glb, g_atmaca.glb, g_kale.glb, g_pist.glb, g_volkan.glb, g_zirve.glb, g_ejder.glb, g_karayel.glb, g_sivri.glb, g_gocebe.glb, g_kasirga.glb
+  Kaynak (aynı sırayla): "Flowing Red Supercar", "Blue Air-Channel Supercar", "Violet Bubble Supercar", "Aqua Airflow Supercar", "White Arrow Racer", "Garnet Box Racer", "Yellow Hill Climber", "Graphite Volt Racer", "Copper Pod Racer", "Black Night Racer", "Green Canopy Racer", "Silver Electric Coupe", "Luxury Seven-Seat SUV", "V12 Grand Tourer",
+  vinish.dev (https://vinish.dev/free-3d-models/)
+  Lisans: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Ticari kullanım serbest, isim belirtmek şart.
+  Değişiklik: üçgen sayısı azaltıldı, dokular düz renge indirildi, plaka yazıları kaldırıldı, göstergeler, renkler ve oturuş değişti.
+
 vip_hyper.glb
   Kaynak: "Car Concept", Eric Chadwick / Darmstadt Graphics Group GmbH, Khronos glTF Sample Assets
   (https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept)
