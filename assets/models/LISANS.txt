@@ -44,7 +44,7 @@ vip_hyper.glb
   Değişiklik: üçgen sayısı azaltıldı, dokular düz renge indirildi, renkler değişti.
 
 Motosikletler ve sürücü (a/moto_*.bin, a/surucu.*: Yamato R-25, Alpin D-1290, Bavaria RR-1000, Rossa V4-S, Shogun S2-R)
-  Kaynak: "Race Sport Bike", "Long Low Chopper" ve "Race Driver", vinish.dev (https://vinish.dev/free-3d-models/)
+  Kaynak: "Race Sport Bike", "Long Low Chopper", "Jump Dirt Bike" ve "Race Driver", vinish.dev (https://vinish.dev/free-3d-models/)
   Lisans: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Ticari kullanım serbest, isim belirtmek şart.
   Değişiklik: karenaj, far, stop, kanatçık, şasi, egzoz ve gidon yeniden biçimlendirildi, renkler değişti, üçgen azaltıldı, sürücü motora oturtuldu.
 
