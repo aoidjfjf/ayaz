@@ -1,6 +1,6 @@
 {
- "name": "AYAZ",
- "short_name": "AYAZ",
+ "name": "3D Araba Yarışı: Car Racer",
+ "short_name": "Car Racer",
  "lang": "tr",
  "start_url": "./",
  "scope": "./",
