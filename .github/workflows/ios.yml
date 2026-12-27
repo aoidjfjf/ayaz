@@ -18,7 +18,7 @@ jobs:
     permissions: { contents: write }
     steps:
       - uses: actions/checkout@v4
-      - run: xcodebuild -version && brew install xcodegen && ios/hazirla.sh ..
+      - run: xcodebuild -version && brew install xcodegen && bash ios/hazirla.sh ..
       - name: Simülatörde derle ve aç
         run: |
           set -o pipefail
@@ -55,7 +55,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: xcodebuild -version && brew install xcodegen && ios/hazirla.sh ..
+      - run: xcodebuild -version && brew install xcodegen && bash ios/hazirla.sh ..
       - name: İmzala ve App Store Connect'e yükle
         env:
           ASC_KEY: ${{ secrets.ASC_KEY }}
