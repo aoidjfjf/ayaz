@@ -1,0 +1,70 @@
+name: iOS
+# Elle: GitHub > Actions > iOS > Run workflow. Ayrıca "ios" dalına her yüklemede deneme derlemesi yapar.
+on:
+  push:
+    branches: [ios]
+  workflow_dispatch:
+    inputs:
+      yukle:
+        description: App Store Connect'e yükle (kapalıysa yalnız derleyip simülatörde açar)
+        type: boolean
+        default: false
+permissions: { contents: read }
+jobs:
+  deneme:
+    if: ${{ !inputs.yukle }}
+    runs-on: macos-26
+    timeout-minutes: 45
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version && brew install xcodegen && ios/hazirla.sh ..
+      - name: Simülatörde derle ve aç
+        run: |
+          set -o pipefail
+          cd ios && mkdir -p sonuc
+          xcodebuild -project AYAZ.xcodeproj -scheme AYAZ -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath d CODE_SIGNING_ALLOWED=NO build > derleme.log 2>&1 || { grep -E "error:|warning: .*AYAZ/" derleme.log | sort -u | head -60 > sonuc/hata.txt; tail -40 derleme.log >> sonuc/hata.txt; exit 1; }
+          grep -E "AYAZ/.*warning:" derleme.log | sort -u > sonuc/uyari.txt || true
+          echo "DERLENDI $(xcodebuild -version | tr '\n' ' ')" > sonuc/durum.txt
+          U=com.eray.carracer
+          S=$(xcrun simctl list devices available -j | python3 -c "import json,sys;print([d['udid'] for r in json.load(sys.stdin)['devices'].values() for d in r if d['name'].startswith('iPhone')][-1])")
+          xcrun simctl boot "$S" && xcrun simctl bootstatus "$S"
+          xcrun simctl install "$S" d/Build/Products/Debug-iphonesimulator/AYAZ.app
+          xcrun simctl launch --console-pty "$S" $U > sonuc/konsol.txt 2>&1 &
+          sleep 60; xcrun simctl io "$S" screenshot sonuc/ekran1.png
+          sleep 60; xcrun simctl io "$S" screenshot sonuc/ekran2.png
+          xcrun simctl spawn "$S" launchctl list | grep -q $U && echo "ACIK" >> sonuc/durum.txt || echo "KAPANDI" >> sonuc/durum.txt
+          xcrun simctl listapps "$S" | grep -A3 "$U" | head -8 >> sonuc/durum.txt || true
+          du -sh d/Build/Products/Debug-iphonesimulator/AYAZ.app >> sonuc/durum.txt
+      - name: Sonucu "ios-sonuc" dalına yaz
+        if: always()
+        run: |
+          cd ios/sonuc 2>/dev/null || { mkdir -p ios/sonuc && cd ios/sonuc; echo "hazirlik asamasinda durdu" > durum.txt; }
+          tail -c 60000 konsol.txt > k && mv k konsol.txt 2>/dev/null || true
+          echo "$GITHUB_SHA ${{ job.status }}" >> durum.txt
+          git init -q && git checkout -q -b ios-sonuc && git add -A
+          git -c user.name=derleme -c user.email=derleme@users.noreply.github.com commit -qm "sonuç $GITHUB_RUN_NUMBER"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ios-sonuc
+  yukle:
+    if: ${{ inputs.yukle }}
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version && brew install xcodegen && ios/hazirla.sh ..
+      - name: İmzala ve App Store Connect'e yükle
+        env:
+          ASC_KEY: ${{ secrets.ASC_KEY }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          TEAM_ID: ${{ secrets.TEAM_ID }}
+          NO: ${{ github.run_number }}
+        run: |
+          cd ios
+          if grep -q "ca-app-pub-3940256099942544" project.yml; then echo "::warning::Reklamlar hâlâ deneme kimliğiyle. TestFlight için olur, mağazaya göndermeden kendi kimliklerini yaz."; fi
+          K="$RUNNER_TEMP/asc.p8"; printf '%s' "$ASC_KEY" > "$K"
+          Y=(-allowProvisioningUpdates -authenticationKeyPath "$K" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          sed -i '' "s/TAKIM/$TEAM_ID/" ExportOptions.plist
+          xcodebuild -project AYAZ.xcodeproj -scheme AYAZ -configuration Release -destination 'generic/platform=iOS' -archivePath AYAZ.xcarchive DEVELOPMENT_TEAM="$TEAM_ID" CURRENT_PROJECT_VERSION=$((100 + NO)) "${Y[@]}" archive -quiet
+          xcodebuild -exportArchive -archivePath AYAZ.xcarchive -exportOptionsPlist ExportOptions.plist -exportPath cikti "${Y[@]}"
+          rm -f "$K"
