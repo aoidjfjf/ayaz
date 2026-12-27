@@ -43,6 +43,9 @@ final class OyunEkrani: UIViewController, WKNavigationDelegate, WKUIDelegate, WK
         let u = WKUserContentController()
         u.add(Zayif(self), name: "ayaz")
         u.addUserScript(WKUserScript(source: Self.kopru(Kayit.oku()), injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-surus") { u.addUserScript(WKUserScript(source: Self.denemeSurusu, injectionTime: .atDocumentStart, forMainFrameOnly: true)) }
+        #endif
         c.userContentController = u
 
         let w = WKWebView(frame: view.bounds, configuration: c)
@@ -114,9 +117,27 @@ final class OyunEkrani: UIViewController, WKNavigationDelegate, WKUIDelegate, WK
         case "geri": satis.geriYukle()
         case "egim": egim.istek((d["v"] as? NSNumber)?.boolValue ?? false, yon: { [weak self] in self?.view.window?.windowScene?.interfaceOrientation ?? .landscapeRight })
         case "yedek": if let s = d["v"] as? String { Kayit.yaz(s) }
+        #if DEBUG
+        case "log": print("OYUN", d["v"] ?? "")
+        #endif
         default: break
         }
     }
+
+    #if DEBUG
+    /// Derleme denemesi: sürüşü kendi başlatır, hataları ve kare hızını yazar. Mağaza sürümünde yoktur.
+    private static let denemeSurusu = """
+    (() => {
+      const L = t => webkit.messageHandlers.ayaz.postMessage({ k: 'log', v: String(t).slice(0, 500) }), $ = i => document.getElementById(i);
+      addEventListener('error', e => L('HATA ' + (e.message || e.target?.src)), true); addEventListener('unhandledrejection', e => L('HATA söz ' + e.reason));
+      for (const k of ['error', 'warn']) { const o = console[k]; console[k] = (...a) => { L(k + ' ' + a.join(' ')); o.apply(console, a); }; }
+      let kare = 0; const say = () => { kare++; requestAnimationFrame(say); }; requestAnimationFrame(say);
+      let s = 0; const t = setInterval(() => { s += 5; const e = $('ui')?.dataset.e; L(`${s} sn ekran=${e} yük=${!!$('load')} kare/sn=${(kare / 5).toFixed(1)}`); kare = 0;
+        if ($('load')) return; if ($('hdy') && !$('hdy').hidden) return document.querySelector('[data-kap]').click();
+        if (e === 'ana') return $('play').click(); if (e !== 'sur' && $('go') && !$('go').disabled) return $('go').click(); if (s > 300) clearInterval(t); }, 5000);
+    })();
+    """
+    #endif
 
     // Oyun dışındaki bağlantılar tarayıcıda açılır
     func webView(_ w: WKWebView, decidePolicyFor a: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {

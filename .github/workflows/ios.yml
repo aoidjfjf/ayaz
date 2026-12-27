@@ -34,10 +34,10 @@ jobs:
           grep -E "SONUC|error:|Test Case.*(passed|failed)|Executed|TEST " test.log | sort -u | head -80 > sonuc/satis.txt || true
           [ -s sonuc/satis.txt ] || tail -40 test.log > sonuc/satis.txt
           xcrun simctl install "$S" d/Build/Products/Debug-iphonesimulator/AYAZ.app
-          xcrun simctl launch --console-pty "$S" $U > sonuc/konsol.txt 2>&1 &
+          xcrun simctl launch --console-pty --terminate-running-process "$S" $U -surus > sonuc/konsol.txt 2>&1 &
           sleep 60; xcrun simctl io "$S" screenshot sonuc/ekran1.png
-          sleep 60; xcrun simctl io "$S" screenshot sonuc/ekran2.png
-          xcrun simctl spawn "$S" launchctl list | grep -q $U && echo "ACIK" >> sonuc/durum.txt || echo "KAPANDI" >> sonuc/durum.txt
+          sleep 100; xcrun simctl io "$S" screenshot sonuc/ekran2.png
+          xcrun simctl spawn "$S" launchctl list > acik.txt; grep -q $U acik.txt && echo "ACIK" >> sonuc/durum.txt || echo "KAPANDI" >> sonuc/durum.txt
           xcrun simctl listapps "$S" | grep -A3 "$U" | head -8 >> sonuc/durum.txt || true
           du -sh d/Build/Products/Debug-iphonesimulator/AYAZ.app >> sonuc/durum.txt
       - name: Sonucu "ios-sonuc" dalına yaz
