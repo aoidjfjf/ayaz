@@ -23,12 +23,16 @@ jobs:
         run: |
           set -o pipefail
           cd ios && mkdir -p sonuc
-          xcodebuild -project AYAZ.xcodeproj -scheme AYAZ -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath d CODE_SIGNING_ALLOWED=NO build > derleme.log 2>&1 || { grep -E "error:|warning: .*AYAZ/" derleme.log | sort -u | head -60 > sonuc/hata.txt; tail -40 derleme.log >> sonuc/hata.txt; exit 1; }
+          S=$(xcrun simctl list devices available -j | python3 -c "import json,sys;print([d['udid'] for r in json.load(sys.stdin)['devices'].values() for d in r if d['name'].startswith('iPhone')][-1])")
+          xcrun simctl boot "$S" || true
+          xcodebuild -project AYAZ.xcodeproj -scheme AYAZ -configuration Debug -destination "id=$S" -derivedDataPath d CODE_SIGN_IDENTITY=- build-for-testing > derleme.log 2>&1 || { grep -E "error:|warning: .*AYAZ/" derleme.log | sort -u | head -60 > sonuc/hata.txt; tail -40 derleme.log >> sonuc/hata.txt; exit 1; }
           grep -E "AYAZ/.*warning:" derleme.log | sort -u > sonuc/uyari.txt || true
           echo "DERLENDI $(xcodebuild -version | tr '\n' ' ')" > sonuc/durum.txt
           U=com.eray.carracer
-          S=$(xcrun simctl list devices available -j | python3 -c "import json,sys;print([d['udid'] for r in json.load(sys.stdin)['devices'].values() for d in r if d['name'].startswith('iPhone')][-1])")
-          xcrun simctl boot "$S" && xcrun simctl bootstatus "$S"
+          xcrun simctl bootstatus "$S"
+          perl -e 'alarm 600; exec @ARGV' xcodebuild -project AYAZ.xcodeproj -scheme AYAZ -configuration Debug -destination "id=$S" -derivedDataPath d CODE_SIGN_IDENTITY=- test-without-building > test.log 2>&1 || true
+          grep -E "SONUC|error:|Test Case.*(passed|failed)|Executed|TEST " test.log | sort -u | head -80 > sonuc/satis.txt || true
+          [ -s sonuc/satis.txt ] || tail -40 test.log > sonuc/satis.txt
           xcrun simctl install "$S" d/Build/Products/Debug-iphonesimulator/AYAZ.app
           xcrun simctl launch --console-pty "$S" $U > sonuc/konsol.txt 2>&1 &
           sleep 60; xcrun simctl io "$S" screenshot sonuc/ekran1.png

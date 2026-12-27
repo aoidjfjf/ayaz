@@ -1,0 +1,135 @@
+{
+ "identifier": "CA44AC01",
+ "nonRenewingSubscriptions": [],
+ "products": [
+  {
+   "displayPrice": "29.99",
+   "familyShareable": false,
+   "internalID": "6400000000",
+   "localizations": [
+    {
+     "description": "İstediğin Araba",
+     "displayName": "İstediğin Araba",
+     "locale": "tr"
+    }
+   ],
+   "productID": "com.eray.carracer.araba_sec",
+   "referenceName": "İstediğin Araba",
+   "type": "Consumable"
+  },
+  {
+   "displayPrice": "34.99",
+   "familyShareable": false,
+   "internalID": "6400000001",
+   "localizations": [
+    {
+     "description": "VIP İkili Paket",
+     "displayName": "VIP İkili Paket",
+     "locale": "tr"
+    }
+   ],
+   "productID": "com.eray.carracer.vip_ikili",
+   "referenceName": "VIP İkili Paket",
+   "type": "NonConsumable"
+  },
+  {
+   "displayPrice": "39.99",
+   "familyShareable": false,
+   "internalID": "6400000002",
+   "localizations": [
+    {
+     "description": "75.000 Nakit",
+     "displayName": "75.000 Nakit",
+     "locale": "tr"
+    }
+   ],
+   "productID": "com.eray.carracer.nakit_1",
+   "referenceName": "75.000 Nakit",
+   "type": "Consumable"
+  },
+  {
+   "displayPrice": "99.99",
+   "familyShareable": false,
+   "internalID": "6400000003",
+   "localizations": [
+    {
+     "description": "250.000 Nakit",
+     "displayName": "250.000 Nakit",
+     "locale": "tr"
+    }
+   ],
+   "productID": "com.eray.carracer.nakit_2",
+   "referenceName": "250.000 Nakit",
+   "type": "Consumable"
+  },
+  {
+   "displayPrice": "249.99",
+   "familyShareable": false,
+   "internalID": "6400000004",
+   "localizations": [
+    {
+     "description": "800.000 Nakit",
+     "displayName": "800.000 Nakit",
+     "locale": "tr"
+    }
+   ],
+   "productID": "com.eray.carracer.nakit_3",
+   "referenceName": "800.000 Nakit",
+   "type": "Consumable"
+  },
+  {
+   "displayPrice": "39.99",
+   "familyShareable": false,
+   "internalID": "6400000005",
+   "localizations": [
+    {
+     "description": "60 Elmas",
+     "displayName": "60 Elmas",
+     "locale": "tr"
+    }
+   ],
+   "productID": "com.eray.carracer.elmas_1",
+   "referenceName": "60 Elmas",
+   "type": "Consumable"
+  },
+  {
+   "displayPrice": "99.99",
+   "familyShareable": false,
+   "internalID": "6400000006",
+   "localizations": [
+    {
+     "description": "200 Elmas",
+     "displayName": "200 Elmas",
+     "locale": "tr"
+    }
+   ],
+   "productID": "com.eray.carracer.elmas_2",
+   "referenceName": "200 Elmas",
+   "type": "Consumable"
+  },
+  {
+   "displayPrice": "249.99",
+   "familyShareable": false,
+   "internalID": "6400000007",
+   "localizations": [
+    {
+     "description": "600 Elmas",
+     "displayName": "600 Elmas",
+     "locale": "tr"
+    }
+   ],
+   "productID": "com.eray.carracer.elmas_3",
+   "referenceName": "600 Elmas",
+   "type": "Consumable"
+  }
+ ],
+ "settings": {
+  "_locale": "tr",
+  "_storefront": "TUR"
+ },
+ "subscriptionGroups": [],
+ "version": {
+  "major": 3,
+  "minor": 0
+ }
+}

@@ -31,6 +31,8 @@ targets:
         OTHER_LDFLAGS: "$(inherited) -ObjC"
         GENERATE_INFOPLIST_FILE: NO
         CODE_SIGN_STYLE: Automatic
+    scheme:
+      testTargets: [AYAZTest]
     info:
       path: AYAZ/Info.plist
       properties:
@@ -105,3 +107,16 @@ targets:
           - SKAdNetworkIdentifier: 3rd42ekr43.skadnetwork
           - SKAdNetworkIdentifier: 97r2b46745.skadnetwork
           - SKAdNetworkIdentifier: 3qcr597p9d.skadnetwork
+  AYAZTest: # satın alma testi: sahte App Store ile, yalnız simülatörde
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Test]
+    dependencies:
+      - target: AYAZ
+      - sdk: StoreKitTest.framework
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.eray.carracer.test
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/AYAZ.app/AYAZ"
+        BUNDLE_LOADER: "$(TEST_HOST)"

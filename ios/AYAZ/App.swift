@@ -19,7 +19,12 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let s = scene as? UIWindowScene else { return }
         let w = UIWindow(windowScene: s)
         w.backgroundColor = OyunEkrani.gece
-        w.rootViewController = OyunEkrani()
+        #if DEBUG
+        let deneme = NSClassFromString("XCTestCase") != nil // satın alma testinde oyun açılmasın, işlemleri kapmasın
+        #else
+        let deneme = false
+        #endif
+        w.rootViewController = deneme ? UIViewController() : OyunEkrani()
         w.makeKeyAndVisible()
         window = w
     }
