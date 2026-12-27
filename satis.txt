@@ -1,0 +1,17 @@
+	 Executed 5 tests, with 0 failures (0 unexpected) in 26.372 (26.375) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 26.372 (26.376) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 26.372 (26.377) seconds
+** TEST EXECUTE SUCCEEDED **
+2026-12-27 16:30:05.448054+0000 AYAZ[6747:26045] [Client] Synchronous remote object proxy returned error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-27 16:30:05.449384+0000 AYAZ[6747:26045] [Client] Synchronous remote object proxy returned error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+SONUC al window.AYAZ_SATIN&&AYAZ_SATIN([["nakit_1","0"]])
+SONUC fiyat window.AYAZ_MAGAZA_FIYAT&&AYAZ_MAGAZA_FIYAT([["vip_ikili","₺34,99"],["araba_sec","₺29,99"],["nakit_2","₺99,99"],["nakit_3","₺249,99"],["elmas_2","₺99,99"],["nakit_1","₺39,99"],["elmas_1","₺39,99"],["elmas_3","₺249,99"]])
+SONUC kalıcı paket window.AYAZ_SATIN&&AYAZ_SATIN([["vip_ikili","0"]])
+SONUC onay window.AYAZ_SATIN_OLMADI&&AYAZ_SATIN_OLMADI('bekliyor')
+SONUC teslimden sonra yok (doğru)
+SONUC yarıda kalan window.AYAZ_SATIN&&AYAZ_SATIN([["elmas_2","0"]])
+Test Case '-[AYAZTest.SatisTest test1Fiyatlar]' passed (5.528 seconds).
+Test Case '-[AYAZTest.SatisTest test2AlTeslimEt]' passed (6.062 seconds).
+Test Case '-[AYAZTest.SatisTest test3YaridaKalan]' passed (6.605 seconds).
+Test Case '-[AYAZTest.SatisTest test4KaliciPaket]' passed (7.053 seconds).
+Test Case '-[AYAZTest.SatisTest test5OnayBekleyen]' passed (1.124 seconds).

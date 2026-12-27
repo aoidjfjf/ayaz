@@ -1,0 +1,12 @@
+DERLENDI Xcode 26.6 Build version 17F113 
+ACIK
+    "com.eray.carracer" =     {
+        ApplicationType = User;
+        Bundle = "file:///Users/runner/Library/Developer/CoreSimulator/Devices/9BCEBB3C-0C28-41F3-AB47-A863C2F4A483/data/Containers/Bundle/Application/A2417A91-2382-4455-8E14-0A7D5971D0DE/AYAZ.app/";
+        BundleContainer = "file:///Users/runner/Library/Developer/CoreSimulator/Devices/9BCEBB3C-0C28-41F3-AB47-A863C2F4A483/data/Containers/Bundle/Application/A2417A91-2382-4455-8E14-0A7D5971D0DE/";
+--
+        CFBundleIdentifier = "com.eray.carracer";
+        CFBundleName = AYAZ;
+        CFBundleVersion = 25;
+ 68M	d/Build/Products/Debug-iphonesimulator/AYAZ.app
+033dbc222c1b62c990d37e09d0619a1f8c5bb2be success
